@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For My Baby Dane 💐</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: radial-gradient(ellipse at center, #51243f, #170d20 75%);
+    color: white;
+    font-family: "Segoe UI", sans-serif;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 12px;
+    text-align: center;
+}
+
+h1 {
+    color: #ffc2df;
+    font: bold clamp(30px, 5vw, 46px) Georgia, serif;
+    text-shadow: 0 0 22px #ff4c9b;
+    margin: 0 0 8px;
+}
+
+.subtitle { color: #eec5d9; }
+
+.bouquet {
+    width: min(96vw, 560px);
+    height: 530px;
+    margin: 5px 0;
+}
+
+svg { width: 100%; height: 100%; overflow: visible; }
+
+.bouquet-motion {
+    transform-origin: 50% 90%;
+    animation: sway 5s ease-in-out infinite;
+}
+
+@keyframes sway {
+    0%,100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg); }
+}
+
+.rose {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: appear 1.3s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.rose:nth-child(2) { animation-delay: .25s; }
+.rose:nth-child(3) { animation-delay: .5s; }
+.rose:nth-child(4) { animation-delay: .75s; }
+.rose:nth-child(5) { animation-delay: 1s; }
+.rose:nth-child(6) { animation-delay: 1.25s; }
+.rose:nth-child(7) { animation-delay: 1.5s; }
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.1) rotate(-30deg); }
+    70% { opacity: 1; transform: scale(1.12); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.petals {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: petalMove 4s ease-in-out infinite;
+}
+
+@keyframes petalMove {
+    0%,100% { transform: rotate(-1deg); }
+    50% { transform: rotate(1deg); }
+}
+
+.leaf {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: leafMove 3s ease-in-out infinite;
+}
+
+@keyframes leafMove {
+    0%,100% { transform: rotate(-4deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.wrapper {
+    animation: wrapperAppear 1.5s ease-out both;
+}
+
+@keyframes wrapperAppear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    border: none;
+    border-radius: 40px;
+    padding: 14px 24px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover { transform: translateY(-3px); }
+
+.bloom-btn {
+    background: #ffffff15;
+    border: 1px solid #ff9ac5;
+    color: white;
+}
+
+.surprise-btn {
+    background: linear-gradient(45deg, #df2679, #ff91c1);
+    color: white;
+    box-shadow: 0 0 20px #ff4b9855;
+}
+
+footer {
+    margin-top: 22px;
+    color: #e6b8ce;
+    font-size: 13px;
+}
+
+/* Music control */
+
+.music-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.music-btn {
+    background: #ffffff18;
+    border: 1px solid #ff9ac5;
+    color: #ffe1ef;
+    padding: 10px 18px;
+    font-size: 13px;
+}
+
+.music-status {
+    color: #f5c6dc;
+    font-size: 12px;
+}
+
+/* Welcome screen */
+
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at center, #682b50, #170b20 75%);
+    transition: opacity .8s, visibility .8s;
+}
+
+.welcome-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.welcome-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 25px;
+    border: 1px solid #ff9ac5;
+    border-radius: 28px;
+    background: #ffffff10;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 45px #ff4b9850;
+}
+
+.welcome-heart {
+    font-size: 65px;
+    animation: heartbeat 1.3s infinite;
+}
+
+.welcome-card h2 {
+    color: #ffc2df;
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+.welcome-card p {
+    color: #ffe6f1;
+    line-height: 1.8;
+}
+
+.start-btn {
+    margin-top: 15px;
+    background: linear-gradient(45deg, #df2679, #ff91c1);
+    color: white;
+    box-shadow: 0 0 25px #ff4b9870;
+}
+
+/* Falling petals */
+
+#falling {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.falling {
+    position: absolute;
+    top: -30px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translate(var(--drift), 110vh) rotate(700deg);
+        opacity: 0;
+    }
+}
+
+/* Modal */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: #08030ddc;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 35px 25px;
+    border-radius: 25px;
+    border: 1px solid #ff9acb;
+    background: linear-gradient(145deg, #54213e, #211126);
+    box-shadow: 0 0 40px #ff4b9855;
+    transform: translateY(25px) scale(.9);
+    transition: .35s;
+}
+
+.overlay.show .modal {
+    transform: translateY(0) scale(1);
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    padding: 5px 12px;
+    background: #ffffff20;
+    color: white;
+    font-size: 23px;
+}
+
+.modal h2 {
+    color: #ffb5d4;
+    font-family: Georgia, serif;
+}
+
+.modal p {
+    line-height: 1.9;
+    color: #ffe6f1;
+}
+
+.heart {
+    font-size: 45px;
+    animation: heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+@media(max-width: 480px) {
+    .bouquet { height: 420px; }
+    .music-control { margin-top: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCAL MP3 MUSIC PLAYER -->
+<audio id="backgroundMusic" preload="auto" loop>
+    <source src="./music.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+
+<div id="falling"></div>
+
+<!-- Welcome screen -->
+<div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-card">
+        <div class="welcome-heart">💗</div>
+        <h2>For Baby Dane</h2>
+        <p>
+            I made something special just for you.
+            A little bouquet, a little surprise,
+            and a song from my heart.
+        </p>
+        <button class="start-btn" onclick="startExperience()">
+            Open My Heart 💐
+        </button>
+        <p style="font-size:12px;opacity:.7">
+            Best experienced with sound on 🎵
+        </p>
+    </div>
+</div>
+
+<main>
+    <h1>For Baby Dane ❤️</h1>
+    <p class="subtitle">A bouquet made with all my love.</p>
+
+    <div class="bouquet">
+    <svg viewBox="0 0 560 530" xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+        <radialGradient id="pink" cx="35%" cy="25%">
+            <stop offset="0%" stop-color="#fff2f8"/>
+            <stop offset="40%" stop-color="#ff9fc7"/>
+            <stop offset="100%" stop-color="#bc2767"/>
+        </radialGradient>
+
+        <radialGradient id="red" cx="35%" cy="25%">
+            <stop offset="0%" stop-color="#ffd4df"/>
+            <stop offset="45%" stop-color="#f04b78"/>
+            <stop offset="100%" stop-color="#861238"/>
+        </radialGradient>
+
+        <radialGradient id="cream" cx="35%" cy="25%">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="45%" stop-color="#ffe2e9"/>
+            <stop offset="100%" stop-color="#d875a1"/>
+        </radialGradient>
+
+        <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#a4d979"/>
+            <stop offset="1" stop-color="#174c29"/>
+        </linearGradient>
+
+        <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#fff0f7"/>
+            <stop offset=".5" stop-color="#f3a2c4"/>
+            <stop offset="1" stop-color="#c45489"/>
+        </linearGradient>
+
+        <g id="flower">
+            <g fill="var(--color)" stroke="#a92d5d" stroke-width="1">
+                <ellipse cy="-23" rx="19" ry="31"/>
+                <ellipse cy="-23" rx="19" ry="31" transform="rotate(45)"/>
+                <ellipse cy="-23" rx="19" ry="31" transform="rotate(90)"/>
+                <ellipse cy="-23" rx="19" ry="31" transform="rotate(135)"/>
+                <ellipse cy="-23" rx="19" ry="31" transform="rotate(180)"/>
+                <ellipse cy="-23" rx="19" ry="31" transform="rotate(225)"/>
+                <ellipse cy="-23" rx="19" ry="31" transform="rotate(270)"/>
+                <ellipse cy="-23" rx="19" ry="31" transform="rotate(315)"/>
+            </g>
+
+            <g fill="var(--color)" stroke="#bc3b70" stroke-width="1">
+                <ellipse cy="-17" rx="15" ry="25"/>
+                <ellipse cy="-17" rx="15" ry="25" transform="rotate(60)"/>
+                <ellipse cy="-17" rx="15" ry="25" transform="rotate(120)"/>
+                <ellipse cy="-17" rx="15" ry="25" transform="rotate(180)"/>
+                <ellipse cy="-17" rx="15" ry="25" transform="rotate(240)"/>
+                <ellipse cy="-17" rx="15" ry="25" transform="rotate(300)"/>
+            </g>
+
+            <g fill="var(--color)" stroke="#9d2859" stroke-width="1">
+                <ellipse cy="-10" rx="11" ry="17"/>
+                <ellipse cy="-10" rx="11" ry="17" transform="rotate(72)"/>
+                <ellipse cy="-10" rx="11" ry="17" transform="rotate(144)"/>
+                <ellipse cy="-10" rx="11" ry="17" transform="rotate(216)"/>
+                <ellipse cy="-10" rx="11" ry="17" transform="rotate(288)"/>
+            </g>
+
+            <path d="M0 -8 C-18 -19 -20 1 -7 8 C5 16 16 3 5 -7 C-1 -13 -10 -5 -3 1"
+                  fill="none" stroke="#8c1748" stroke-width="5"
+                  stroke-linecap="round"/>
+
+            <path d="M-3 -8 Q-12 -13 -13 -4"
+                  fill="none" stroke="#fff1f7" stroke-width="2"/>
+        </g>
+
+        <g id="leaf">
+            <path d="M0 0 C-25 -50 -75 -43 -85 -13 C-60 25 -20 32 0 0Z"
+                  fill="url(#green)" stroke="#215a32" stroke-width="2"/>
+            <path d="M-2 0 Q-45 -5 -82 -13"
+                  stroke="#b8e89b" stroke-width="2" fill="none"/>
+            <path d="M-24 -4 L-40 -27 M-46 -8 L-60 -27 M-25 0 L-40 20"
+                  stroke="#b8e89b" fill="none"/>
+        </g>
+    </defs>
+
+    <g class="bouquet-motion">
+
+    <g stroke="#347943" stroke-width="8" fill="none" stroke-linecap="round">
+        <path d="M115 170 Q175 330 260 435"/>
+        <path d="M190 120 Q210 320 265 435"/>
+        <path d="M280 110 Q270 310 275 435"/>
+        <path d="M365 130 Q330 320 280 435"/>
+        <path d="M445 180 Q365 335 285 435"/>
+        <path d="M150 250 Q210 360 265 435"/>
+        <path d="M405 250 Q330 365 280 435"/>
+    </g>
+
+    <g>
+        <use href="#leaf" class="leaf" transform="translate(170 300) rotate(20)"/>
+        <use href="#leaf" class="leaf" transform="translate(370 305) scale(-1 1)"/>
+        <use href="#leaf" class="leaf" transform="translate(220 355) rotate(15) scale(.8)"/>
+        <use href="#leaf" class="leaf" transform="translate(330 360) scale(-.8 .8)"/>
+        <use href="#leaf" class="leaf" transform="translate(145 245) rotate(25) scale(.8)"/>
+        <use href="#leaf" class="leaf" transform="translate(410 250) scale(-.8 .8)"/>
+    </g>
+
+    <g class="rose" style="--color:url(#pink)">
+        <use href="#flower" transform="translate(155 150) scale(1.12)"/>
+    </g>
+
+    <g class="rose" style="--color:url(#red)">
+        <use href="#flower" transform="translate(245 105) scale(1.17)"/>
+    </g>
+
+    <g class="rose" style="--color:url(#cream)">
+        <use href="#flower" transform="translate(345 125) scale(1.12)"/>
+    </g>
+
+    <g class="rose" style="--color:url(#red)">
+        <use href="#flower" transform="translate(420 190) scale(.98)"/>
+    </g>
+
+    <g class="rose" style="--color:url(#pink)">
+        <use href="#flower" transform="translate(95 220) scale(.95)"/>
+    </g>
+
+    <g class="rose" style="--color:url(#cream)">
+        <use href="#flower" transform="translate(210 235) scale(1.03)"/>
+    </g>
+
+    <g class="rose" style="--color:url(#red)">
+        <use href="#flower" transform="translate(325 235) scale(1.03)"/>
+    </g>
+
+    <g fill="#fff5fa">
+        <circle cx="112" cy="120" r="5"/>
+        <circle cx="125" cy="100" r="4"/>
+        <circle cx="140" cy="115" r="4"/>
+        <circle cx="385" cy="90" r="4"/>
+        <circle cx="400" cy="110" r="5"/>
+        <circle cx="420" cy="115" r="4"/>
+        <circle cx="65" cy="185" r="4"/>
+        <circle cx="450" cy="150" r="4"/>
+        <circle cx="180" cy="65" r="4"/>
+        <circle cx="305" cy="70" r="4"/>
+    </g>
+
+    <g class="wrapper">
+        <path d="M60 250 L145 310 L260 470 L95 390Z"
+              fill="#e9a0c3" stroke="#ffe8f3" stroke-width="2"/>
+
+        <path d="M500 250 L415 310 L290 470 L465 390Z"
+              fill="#e9a0c3" stroke="#ffe8f3" stroke-width="2"/>
+
+        <path d="M60 250 L150 325 L260 470 L105 390Z"
+              fill="none" stroke="#fff3f8" stroke-width="3"/>
+
+        <path d="M500 250 L410 325 L290 470 L455 390Z"
+              fill="none" stroke="#fff3f8" stroke-width="3"/>
+
+        <path d="M95 335 Q280 405 465 335
+                 L390 485 Q280 525 170 485Z"
+              fill="url(#paper)" stroke="#ffe8f3" stroke-width="3"/>
+
+        <path d="M110 365 Q280 430 450 365"
+              fill="none" stroke="#fff3f8" stroke-width="3"/>
+
+        <path d="M170 485 Q280 450 390 485"
+              fill="none" stroke="#fff3f8" stroke-width="2"/>
+    </g>
+
+    <g>
+        <path d="M275 410 C220 365 165 410 230 440 L275 425Z"
+              fill="#bd1d61" stroke="#ffd2e5" stroke-width="2"/>
+
+        <path d="M275 410 C330 365 385 410 320 440 L275 425Z"
+              fill="#ed4d92" stroke="#ffd2e5" stroke-width="2"/>
+
+        <path d="M265 425 L245 490 L278 465 L300 490 L285 425Z"
+              fill="#c32368" stroke="#ffd2e5" stroke-width="2"/>
+
+        <ellipse cx="275" cy="417" rx="13" ry="12"
+                 fill="#ffe3a5" stroke="#fff4d5" stroke-width="2"/>
+    </g>
+
+    <path d="M275 430 L275 460" stroke="#fff" stroke-width="2"/>
+
+    <path d="M275 456 C250 435 245 465 275 484
+             C305 465 300 435 275 456Z"
+          fill="#fff1f7" stroke="#bd4d7c" stroke-width="2"/>
+
+    <text x="275" y="468" text-anchor="middle"
+          font-size="9" fill="#9d2859">Love</text>
+
+    </g>
+    </svg>
+    </div>
+
+    <div class="buttons">
+        <button class="bloom-btn" onclick="bloomAgain()">🌹 Bloom Again</button>
+        <button class="surprise-btn" onclick="openSurprise()">💌 Open Surprise</button>
+    </div>
+
+    <!-- Music controls -->
+    <div class="music-control">
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+            ▶ Play Music
+        </button>
+        <span class="music-status" id="musicStatus">🎵 A song for Baby Dane</span>
+    </div>
+
+    <footer>Made with love, just for you. ❤️</footer>
+</main>
+
+<!-- Surprise modal -->
+<div class="overlay" id="modal" onclick="outsideClose(event)">
+    <div class="modal">
+        <button class="close" onclick="closeSurprise()">×</button>
+
+        <div class="heart">💗</div>
+        <h2>My Dearest Baby Dane</h2>
+
+        <p>
+            If I could give you every beautiful flower in the world,
+            I would. But even all those flowers could never compare
+            to how special you are to me.
+
+            <br><br>
+
+            You make ordinary days feel beautiful, and your smile
+            is one of my favorite things in this world.
+
+            <br><br>
+
+            I hope this little bouquet reminds you how much you mean
+            to me. You deserve all the love and happiness in the world.
+
+            <br><br>
+            Always remember, you are my favorite person. ❤️
+        </p>
+
+        <h3 style="color:#ffb5d4;font-family:Georgia">
+            I love you, Baby Dane.
+        </h3>
+
+        <button class="surprise-btn" onclick="closeSurprise()">
+            With Love ❤️
+        </button>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById("modal");
+const welcomeScreen = document.getElementById("welcomeScreen");
+const musicBtn = document.getElementById("musicBtn");
+const musicStatus = document.getElementById("musicStatus");
+const backgroundMusic = document.getElementById("backgroundMusic");
+
+let musicStarted = false;
+let musicPlaying = false;
+
+/* Local MP3 music settings */
+backgroundMusic.volume = 0.65;
+
+/* Music playback events */
+backgroundMusic.addEventListener("play", function() {
+    musicPlaying = true;
+    musicStarted = true;
+
+    musicBtn.textContent = "⏸ Pause Music";
+    musicStatus.textContent = "🎵 Now Playing for Baby Dane";
+});
+
+backgroundMusic.addEventListener("pause", function() {
+    musicPlaying = false;
+
+    musicBtn.textContent = "▶ Play Music";
+    musicStatus.textContent = "🎵 Music paused";
+});
+
+backgroundMusic.addEventListener("error", function() {
+    musicPlaying = false;
+
+    musicBtn.textContent = "▶ Play Music";
+    musicStatus.textContent = "⚠️ Cannot load music.mp3. Check your file.";
+});
+
+/* Start experience after user click */
+async function startExperience() {
+    welcomeScreen.classList.add("hidden");
+
+    try {
+        await backgroundMusic.play();
+    } catch (error) {
+        console.error("Music playback error:", error);
+        musicStatus.textContent = "🎵 Tap Play Music to start";
+    }
+
+    fireworks();
+}
+
+/* Music toggle */
+async function toggleMusic() {
+    if (musicPlaying) {
+        backgroundMusic.pause();
+    } else {
+        try {
+            await backgroundMusic.play();
+        } catch (error) {
+            console.error("Music playback error:", error);
+            musicStatus.textContent = "⚠️ Please check music.mp3";
+        }
+    }
+}
+
+/* Surprise modal */
+function openSurprise() {
+    modal.classList.add("show");
+}
+
+function closeSurprise() {
+    modal.classList.remove("show");
+}
+
+function outsideClose(e) {
+    if (e.target === modal) closeSurprise();
+}
+
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeSurprise();
+});
+
+/* Bloom again */
+function bloomAgain() {
+    document.querySelectorAll(".rose").forEach((flower, i) => {
+        flower.style.animation = "none";
+        void flower.offsetWidth;
+        flower.style.animation =
+            `appear 1.3s cubic-bezier(.2,.8,.2,1) ${i * .2}s both`;
+    });
+
+    fireworks();
+}
+
+/* Falling flower petals */
+function makePetal() {
+    const el = document.createElement("div");
+
+    el.className = "falling";
+
+    el.textContent = ["🌸", "🌺", "💗", "🌷"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (13 + Math.random() * 15) + "px";
+
+    el.style.setProperty(
+        "--drift",
+        (Math.random() * 180 - 90) + "px"
+    );
+
+    const duration = 6 + Math.random() * 5;
+
+    el.style.animationDuration = duration + "s";
+
+    document.getElementById("falling").appendChild(el);
+
+    setTimeout(() => el.remove(), duration * 1000);
+}
+
+setInterval(makePetal, 700);
+
+/* Fireworks */
+function fireworks() {
+    for (let i = 0; i < 7; i++) {
+        setTimeout(() => {
+            const x = Math.random() * innerWidth;
+            const y = Math.random() * innerHeight * .55;
+
+            const burst = document.createElement("div");
+
+            burst.style.position = "fixed";
+            burst.style.left = x + "px";
+            burst.style.top = y + "px";
+            burst.style.zIndex = "15";
+            burst.style.pointerEvents = "none";
+            burst.style.fontSize = "25px";
+
+            burst.textContent = "✨💖✨";
+
+            document.body.appendChild(burst);
+
+            burst.animate([
+                { transform: "scale(.2)", opacity: 1 },
+                { transform: "scale(2.5)", opacity: 0 }
+            ], {
+                duration: 1000
+            });
+
+            setTimeout(() => burst.remove(), 1000);
+        }, i * 300);
+    }
+}
+</script>
+
+</body>
+</html>
